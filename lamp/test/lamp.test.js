@@ -107,10 +107,11 @@ test('widget html is checked before anyone runs it', () => {
 });
 
 test('progress can be read from a half-written answer at any point', () => {
-  const full = JSON.stringify({ kind: 'widget', title: 'Tea "timer" ☕', html: '<p>one</p>\n<b>\u00e9\\ "two"</b>\nthree' });
+  const full = JSON.stringify({ kind: 'widget', say: ' Tea, on time. ', title: 'Tea "timer" ☕', html: '<p>one</p>\n<b>\u00e9\\ "two"</b>\nthree' });
   for (let i = 0; i <= full.length; i++) assert.doesNotThrow(() => peek(full.slice(0, i)));
-  assert.deepEqual(peek('{"kind": "wid'), { kind: undefined, title: undefined, lines: 0 });
-  assert.deepEqual(peek(full), { kind: 'widget', title: 'Tea "timer" ☕', lines: 3 });
+  assert.deepEqual(peek('{"kind": "wid'), { kind: undefined, say: undefined, title: undefined, lines: 0 });
+  assert.equal(peek('{"kind": "chat", "say": "Half a sen').say, undefined);
+  assert.deepEqual(peek(full), { kind: 'widget', say: 'Tea, on time.', title: 'Tea "timer" ☕', lines: 3 });
 });
 
 test('a wish can be cancelled while thinking or on trial, and changes nothing', async () => {

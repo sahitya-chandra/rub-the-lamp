@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { peek } from './peek.js';
+import { peek, SAY_MAX } from './peek.js';
 
 const MODEL = process.env.LAMP_MODEL || 'claude-sonnet-5-6';
 const THRIFTY_MODEL = 'claude-haiku-5-5'; // Plainer work at a twentieth of the price, for when the credit runs low.
@@ -175,5 +175,5 @@ export async function askClaude({ wish, zone, now, state, failure, onProgress, s
   // Lengths are asked for in the instructions, and made sure of here.
   const short = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : value);
   const theme = answer.theme && { ...answer.theme, heading: short(answer.theme.heading, 40), emoji: answer.theme.emoji.slice(0, 5).map((e) => short(e, 8)) };
-  return { ...answer, say: short(answer.say, 220), memory: short(answer.memory, 200), title: short(answer.title, 40), remindText: short(answer.remindText, 200), theme };
+  return { ...answer, say: short(answer.say, SAY_MAX), memory: short(answer.memory, 200), title: short(answer.title, 40), remindText: short(answer.remindText, 200), theme };
 }

@@ -29,6 +29,16 @@ const LINES = {
     'Ooh, this is a good one. Give me a moment.',
     'My fringe is in my eyes, but I press on.',
   ],
+  hearing: [
+    'Let me play that back.',
+    'One moment. There is wool in my ears.',
+    'I heard something. Working out what.',
+  ],
+  throat: [
+    'Ahem. Clearing my throat.',
+    'Finding my voice. It is in here somewhere.',
+    'Warming up. Mi, mi, mi.',
+  ],
   cancelled: [
     'Never mind, then. I had barely cast on.',
     'Oh. I was rather enjoying that one.',

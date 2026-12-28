@@ -11,8 +11,11 @@ function partialString(json, key) {
   }
 }
 
+// The longest line the genie may speak.
+export const SAY_MAX = 220;
+
 export function peek(json) {
   const whole = (key) => { const s = partialString(json, key); return s?.complete ? s.text : undefined; };
   const html = partialString(json, 'html')?.text;
-  return { kind: whole('kind'), title: whole('title'), lines: html ? html.split('\n').length : 0 };
+  return { kind: whole('kind'), say: whole('say')?.trim().slice(0, SAY_MAX), title: whole('title'), lines: html ? html.split('\n').length : 0 };
 }

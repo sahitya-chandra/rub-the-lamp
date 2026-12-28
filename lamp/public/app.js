@@ -1,7 +1,7 @@
-import { drawLampDetails, drawWall, garnish, knitPanel } from './art.js';
+import { cloudPath, drawLampDetails, drawWall, garnish, knitPanel } from './art.js';
 import { line } from './lines.js';
 import { curtain, puff } from './smoke.js';
-import { canTalk, hush, record, setVoice, talk, unlockAudio } from './voice.js';
+import { canTalk, hush, prepare, record, setVoice, talk, unlockAudio } from './voice.js';
 
 const $ = (id) => document.getElementById(id);
 const body = document.body;
@@ -28,26 +28,33 @@ const post = (path, data = {}) => api(path, { method: 'POST', body: JSON.stringi
 // ---------- The genie
 
 const mood = (name) => { body.dataset.genie = name; };
-const show = (text) => { $('bubble').textContent = text; };
+const show = (text) => { $('speech').classList.remove('cloud'); $('bubble').textContent = text; };
+const think = (text) => { $('speech').classList.add('cloud'); $('bubble').textContent = text; drawCloud(); };
+const drawCloud = () => $('cloud').firstElementChild.setAttribute('d', cloudPath($('balloon').offsetWidth, $('balloon').offsetHeight));
+const sorry = (text) => { mood('awake'); show(text); };
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let saying = 0;
 async function say(text) {
   const mine = ++saying;
-  show(text);
-  mood('awake');
+  const waiting = () => mine === saying && body.dataset.genie === 'pondering';
+  mood('pondering');
   body.classList.remove('lips');
+  // The words appear with the voice. Until then the genie is visibly getting ready.
+  const ahem = setTimeout(() => { if (waiting()) think(line('throat')); }, 500);
   await talk(text, {
-    onStart: () => { if (mine === saying && body.dataset.genie === 'awake') mood('talking'); },
+    onStart: () => { if (waiting()) { mood('talking'); show(text); } },
     onLevel: (level) => {
       if (mine !== saying || still.matches) return;
       body.classList.add('lips');
       $('mouth').style.setProperty('--open', level.toFixed(2));
     },
   });
+  clearTimeout(ahem);
+  if (waiting()) show(text);
   if (mine !== saying) return;
   body.classList.remove('lips');
-  if (body.dataset.genie === 'talking') mood('awake');
+  if (['talking', 'pondering'].includes(body.dataset.genie)) mood('awake');
 }
 
 function lampPoint() {
@@ -69,12 +76,18 @@ function openDock() {
   render();
 }
 
+let hello;
+function greet() {
+  hello ??= line(state.widgets.length ? 'again' : 'hello');
+  prepare(hello);
+}
+
 function wake() {
   if (body.dataset.genie !== 'asleep') return;
   openDock();
   navigator.vibrate?.([30, 40, 90]);
   puff(...lampPoint(), 70);
-  const hello = line(state.widgets.length ? 'again' : 'hello');
+  greet();
   setTimeout(() => say(hello), 900);
 }
 
@@ -83,6 +96,7 @@ let last = null;
 $('lamp').addEventListener('pointermove', (e) => {
   if (body.dataset.genie !== 'asleep') return;
   if (last) {
+    if (!hello) greet();
     const step = Math.min(60, Math.hypot(e.clientX - last[0], e.clientY - last[1]));
     rubbed += step;
     $('lamp').style.setProperty('--rub', Math.min(1, rubbed / 1100));
@@ -115,6 +129,7 @@ const NOW = { chat: 'Choosing my words', theme: 'Dyeing the wool', reminder: 'Se
 
 // Returns the current step, its place in the bar, and how full that part is.
 function describe({ phase, draft, attempt }) {
+  if (phase === 'hearing') return ['Working out what you said', 0, 40];
   if (phase === 'rewinding') return ['Winding everything back', 0, 0];
   if (phase === 'trial') return ['Testing it out of sight', 2, 60];
   if (phase === 'granting') return ['Hanging it on your wall', 3, 60];
@@ -129,7 +144,7 @@ let spokenPhase;
 function showProgress(job) {
   const [text, stage, fill] = describe(job);
   $('step').textContent = text;
-  $('clock').textContent = `${job.seconds} ${job.seconds === 1 ? 'second' : 'seconds'}${job.seconds > 25 ? '. The fancy ones take longer.' : ''}`;
+  $('clock').textContent = job.phase === 'hearing' ? '' : `${job.seconds} ${job.seconds === 1 ? 'second' : 'seconds'}${job.seconds > 25 ? '. The fancy ones take longer.' : ''}`;
   $('cancel').hidden = !['thinking', 'trial'].includes(job.phase);
   $('bar').style.visibility = job.phase === 'rewinding' ? 'hidden' : '';
   [...$('bar').children].forEach((el, i) => {
@@ -194,7 +209,7 @@ async function follow(job) {
   $('wished').textContent = `“${job.text}”`;
   const rewinding = job.phase === 'rewinding';
   if (rewinding) { body.classList.add('rewinding'); curtain(true); }
-  show(line(rewinding ? 'rewinding' : 'working'));
+  if (rewinding || body.dataset.genie !== 'thinking') think(line(rewinding ? 'rewinding' : 'working'));
   mood('thinking');
   let tried;
   let misses = 0;
@@ -202,12 +217,15 @@ async function follow(job) {
   try {
     while (!['done', 'failed', 'cancelled'].includes(job.phase)) {
       showProgress(job);
+      const soon = job.say ?? job.draft?.say;
+      if (soon) prepare(soon);
       if (job.trial && job.trial !== tried) {
         tried = job.trial;
         const verdict = await rehearse(job.trial);
         await post(`trial/${job.trial}`, verdict).catch(() => {});
       }
       if (!rewinding && ++ticks % 3 === 0) puff(...spoutPoint(), 1);
+      if (!rewinding && ticks % 14 === 0) think(line('working'));
       await sleep(350);
       try {
         job = await api(`job/${job.id}`);
@@ -231,8 +249,7 @@ async function follow(job) {
     if (matchMedia('(pointer: fine)').matches) $('words').focus({ preventScroll: true });
     await say(job.say);
   } catch (err) {
-    mood('awake');
-    show(err.message);
+    sorry(err.message);
     if (!rewinding) $('words').value = job.text;
   } finally {
     // A new wish may already have started while the genie was still talking.
@@ -258,10 +275,14 @@ async function makeWish(text) {
   $('wished').textContent = `“${text.trim()}”`;
   showProgress({ phase: 'thinking', attempt: 1, seconds: 0 });
   setWorking(true);
+  saying++;
+  hush();
+  think(line('working'));
+  mood('thinking');
   try {
     await follow(await post('wish', { text, zone: Intl.DateTimeFormat().resolvedOptions().timeZone }));
   } catch (err) {
-    show(err.message);
+    sorry(err.message);
     setWorking(false);
   }
 }
@@ -273,7 +294,7 @@ $('words').addEventListener('keydown', (e) => {
 $('back').addEventListener('click', async () => {
   if (working) return;
   setWorking(true);
-  try { await follow(await post('take-back')); } catch (err) { show(err.message); setWorking(false); }
+  try { await follow(await post('take-back')); } catch (err) { sorry(err.message); setWorking(false); }
 });
 
 let recording = null;
@@ -292,13 +313,20 @@ $('mic').addEventListener('click', async () => {
   recording = null;
   $('mic').textContent = 'Speak';
   $('mic').setAttribute('aria-pressed', 'false');
+  $('wished').textContent = '“…”';
+  showProgress({ phase: 'hearing' });
+  setWorking(true);
+  think(line('hearing'));
+  mood('pondering');
   try {
     const { text } = await api('listen', { method: 'POST', headers: { 'content-type': audio.type.split(';')[0] }, body: audio });
-    if (!text) return show('I heard nothing. Speak up and try again.');
+    setWorking(false);
+    if (!text) return sorry('I heard nothing. Speak up and try again.');
     $('words').value = text;
     await makeWish(text);
   } catch (err) {
-    show(err.message);
+    setWorking(false);
+    sorry(err.message);
   }
 });
 $('mute').addEventListener('click', () => {
@@ -470,6 +498,7 @@ async function load() {
   if (state.job) await follow(await api(`job/${state.job}`));
 }
 
+new ResizeObserver(drawCloud).observe($('bubble'));
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--dock', innerWidth < 960 ? `${$('dock').offsetHeight}px` : '0px');
 }).observe($('dock'));

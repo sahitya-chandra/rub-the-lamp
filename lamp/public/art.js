@@ -110,3 +110,30 @@ export function drawLampDetails() {
     doily.append(dot);
   }
 }
+
+// A thought cloud for a box of any size: round puffs of an even width, walked around
+// a pill, so it never looks stretched.
+export function cloudPath(width, height) {
+  const inset = 9;
+  const r = (height - inset * 2) / 2;
+  const flat = Math.max(0, width - inset * 2 - r * 2);
+  const around = flat * 2 + Math.PI * 2 * r;
+  const at = (d) => {
+    if (d < flat) return [inset + r + d, inset];
+    d -= flat;
+    if (d < Math.PI * r) return [inset + r + flat + r * Math.sin(d / r), inset + r - r * Math.cos(d / r)];
+    d -= Math.PI * r;
+    if (d < flat) return [inset + r + flat - d, inset + r * 2];
+    d -= flat;
+    return [inset + r - r * Math.sin(d / r), inset + r + r * Math.cos(d / r)];
+  };
+  const puffs = Math.max(8, Math.round(around / 40));
+  const points = Array.from({ length: puffs }, (_, i) => at(((i + .5) % puffs) * around / puffs));
+  const [first, ...rest] = points;
+  const arc = ([x, y], i) => {
+    const [px, py] = points[i];
+    const size = (Math.hypot(x - px, y - py) * .56).toFixed(1);
+    return `A${size} ${size} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`;
+  };
+  return `M${first.map((n) => n.toFixed(1)).join(' ')}${[...rest, first].map(arc).join('')}Z`;
+}

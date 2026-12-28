@@ -35,6 +35,20 @@ function loudness(sound) {
   return { at, firstWord };
 }
 
+// Asks for the voice ahead of time, as soon as the words are known.
+const made = new Map();
+export function prepare(text) {
+  if (muted || !server) return null;
+  if (!made.has(text)) {
+    if (made.size >= 20) made.delete(made.keys().next().value);
+    const sound = fetch('/api/speak', { method: 'POST', body: JSON.stringify({ text }), signal: AbortSignal.timeout(8000) })
+      .then((res) => { if (!res.ok) throw new Error('no voice'); return res.arrayBuffer(); });
+    sound.catch(() => made.delete(text));
+    made.set(text, sound);
+  }
+  return made.get(text);
+}
+
 // Fetching the voice takes a moment, so onStart is called when the sound itself
 // begins. onLevel then follows it, or is never called when there is nothing to follow.
 export async function talk(text, { onStart = () => {}, onLevel = () => {} } = {}) {
@@ -50,9 +64,7 @@ export async function talk(text, { onStart = () => {}, onLevel = () => {} } = {}
   if (muted) inSilence();
   else if (server && ctx?.state === 'running') {
     try {
-      const res = await fetch('/api/speak', { method: 'POST', body: JSON.stringify({ text }) });
-      if (!res.ok) throw new Error('no voice');
-      const sound = await ctx.decodeAudioData(await res.arrayBuffer());
+      const sound = await ctx.decodeAudioData((await prepare(text)).slice(0));
       if (quiet) return;
       const source = new AudioBufferSourceNode(ctx, { buffer: sound });
       source.connect(ctx.destination);

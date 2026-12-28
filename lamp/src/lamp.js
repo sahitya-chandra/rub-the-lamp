@@ -175,12 +175,16 @@ export class Lamp {
   takeBack() {
     const wish = this.#lastWish();
     if (!wish) throw new UserError('There is no wish to take back.');
-    return this.#start('rewinding', wish.text, async (job) => {
+    const say = line('rewound');
+    const job = this.#start('rewinding', wish.text, async (job) => {
       await this.genie.restore(wish.checkpoint);
       wish.status = 'taken back';
       await this.#saveLedger();
-      Object.assign(job, { phase: 'done', kind: 'rewind', say: line('rewound') });
+      Object.assign(job, { phase: 'done', kind: 'rewind', say });
     });
+    // Known early, so the page can have the voice ready by the time it is over.
+    job.say ??= say;
+    return job;
   }
 
   jobView(jobId) {

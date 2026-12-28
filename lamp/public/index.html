@@ -19,7 +19,13 @@
     <button id="mute" type="button" aria-label="Mute the genie" aria-pressed="false" title="Mute the genie" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" fill="currentColor"/><path id="waves" d="M15.500 8.500a5 5 0 0 1 0 7M18 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path id="hushed" d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
     </button>
-    <div id="speech"><p id="bubble" role="status" aria-live="polite"></p></div>
+    <div id="speech">
+      <div id="balloon">
+        <svg id="cloud" aria-hidden="true"><path/></svg>
+        <p id="bubble" role="status" aria-live="polite"></p>
+        <p id="dots" aria-hidden="true"><i></i><i></i><i></i></p>
+      </div>
+    </div>
     <button id="lamp" type="button" aria-label="Rub the lamp to wake the genie">
       <svg viewBox="0 22 400 480" aria-hidden="true">
         <defs>
