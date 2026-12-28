@@ -241,7 +241,8 @@ test('the price is worked out from what Claude says it used', async () => {
   assert.equal(answer.cost.toFixed(6), '0.010500');
   assert.deepEqual(seen, ['chat']);
   assert.equal((await brain(events('refusal'))('x', {})).kind, 'refuse');
-  await assert.rejects(brain(events('max_tokens'))('x', {}), (err) => err.cost.toFixed(4) === '0.0105');
+  const tooBig = await brain(events('max_tokens', '{"kind":"widget","say":"Behold'))('x', {});
+  assert.deepEqual([tooBig.kind, tooBig.html, tooBig.cost.toFixed(4)], ['refuse', undefined, '0.0105']);
   await assert.rejects(brain(events(null, 'x'.repeat(3000)), new Error('cancelled'))('x', {}), (err) => err.cost.toFixed(4) === '0.0105');
   await assert.rejects(brain([], new Error('offline'))('x', {}), (err) => err.cost === 0);
 });

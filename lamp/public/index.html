@@ -112,7 +112,7 @@
       </div>
       <div id="panel">
         <form id="wish">
-          <label for="words">What do you wish for?</label>
+          <div id="ask"><label for="words">What do you wish for?</label><button id="menu" type="button">Ideas and limits</button></div>
           <textarea id="words" rows="2" maxlength="400" placeholder="A countdown to my exam"></textarea>
           <div class="row">
             <button id="mic" type="button" hidden>Speak</button>
@@ -135,20 +135,40 @@
     <h2 id="heading">Granted wishes</h2>
     <ul id="reminders"></ul>
     <div id="frames"></div>
-    <p id="empty" hidden>Nothing here yet. Wake the genie and wish for something small and useful.</p>
+    <p id="empty" hidden>Nothing here yet. Wake the genie and wish for something small: a timer, a little game, a reminder, or a new look for this page. If it would fit in a picture frame, the genie can make it.</p>
   </section>
 </main>
 
 <dialog id="welcome" aria-labelledby="broke">
-  <h2 id="broke">My owner is broke</h2>
+  <h2 id="broke" tabindex="-1" autofocus>My owner is broke</h2>
   <p>There is <b class="left">not much</b> in this lamp. That is not a figure of speech. It is the entire budget, and everyone who visits shares it.</p>
   <h3>What you get</h3>
   <ul>
     <li><b>A genie of your own.</b> No sign-up, and nobody else sees your wishes.</li>
     <li><b><span class="share">20¢</span> of wishes every <span class="hours">3</span> hours.</b> That is about <span class="count">12</span> small tools. We are not animals.</li>
+    <li><b>Small things only.</b> One simple thing at a time, small enough for a picture frame. No big projects, whatever they are.</li>
     <li><b>Free regret.</b> Say “I take it back” and my whole computer is rewound, so I really do forget.</li>
   </ul>
   <button id="agree" type="button">I will wish responsibly</button>
+</dialog>
+
+<dialog id="scope" aria-labelledby="fits">
+  <h2 id="fits" tabindex="-1" autofocus>If it fits in a frame, I can make it</h2>
+  <h3>Wish for</h3>
+  <ul>
+    <li><b>Small tools:</b> a tea timer, a bill splitter, a checklist</li>
+    <li><b>Little games and toys:</b> a coin, dice, a quiz, noughts and crosses</li>
+    <li><b>A new look for this page:</b> pirates, the 1970s, your favourite colour</li>
+    <li><b>Reminders:</b> they ring here, so keep this page open</li>
+    <li><b>A chat:</b> I have opinions and nobody to tell</li>
+  </ul>
+  <h3>Too big for my lamp</h3>
+  <ul>
+    <li><b>Big projects of any kind.</b> If it needs several screens, a team or a long explanation, it will not fit</li>
+    <li><b>The outside world.</b> I have no internet, and I cannot log in, pay or send anything</li>
+    <li><b>Work to take away.</b> What I make lives here, so no essays, homework or code for elsewhere</li>
+  </ul>
+  <button id="understood" type="button">Something small, then</button>
 </dialog>
 
 <div id="rehearsal" aria-hidden="true" inert></div>

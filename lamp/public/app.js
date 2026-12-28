@@ -471,6 +471,8 @@ setInterval(() => {
 
 $('purse').addEventListener('click', () => $('welcome').showModal());
 $('agree').addEventListener('click', () => $('welcome').close());
+$('menu').addEventListener('click', () => $('scope').showModal());
+$('understood').addEventListener('click', () => { $('scope').close(); $('words').focus({ preventScroll: true }); });
 $('welcome').addEventListener('close', () => localStorage.setItem('welcomed', '1'));
 
 // ---------- Reminders ring here, for as long as the page is open
