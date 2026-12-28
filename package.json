@@ -1,0 +1,17 @@
+{
+  "name": "rub-the-lamp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A genie in a tacky lamp that builds small tools when you wish for them, and truly forgets when you take it back.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node lamp/src/server.js",
+    "test": "node --test 'lamp/test/*.test.js'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

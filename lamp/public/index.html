@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#a3174a">
+<title>Rub the Lamp</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
+<link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-genie="asleep">
+<svg id="knit" aria-hidden="true"><defs><pattern id="stitches" patternUnits="userSpaceOnUse"></pattern></defs><rect width="100%" height="100%" fill="url(#stitches)"/></svg>
+<div id="garnish" aria-hidden="true"></div>
+
+<main>
+  <section id="stage" aria-label="The lamp">
+    <h1>Rub the Lamp</h1>
+    <button id="mute" type="button" aria-label="Mute the genie" aria-pressed="false" title="Mute the genie" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" fill="currentColor"/><path id="waves" d="M15.500 8.500a5 5 0 0 1 0 7M18 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path id="hushed" d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+    </button>
+    <div id="speech"><p id="bubble" role="status" aria-live="polite"></p></div>
+    <button id="lamp" type="button" aria-label="Rub the lamp to wake the genie">
+      <svg viewBox="0 22 400 480" aria-hidden="true">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".32" stop-color="#e3a51f"/><stop offset=".7" stop-color="#a86a0c"/><stop offset="1" stop-color="#e9b63d"/></linearGradient>
+          <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9ecd9"/><stop offset="1" stop-color="#54b9a6"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#fff3b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+          <pattern id="leopard" width="46" height="40" patternUnits="userSpaceOnUse">
+            <rect width="46" height="40" fill="#e9a93f"/>
+            <g fill="none" stroke="#43200f" stroke-width="4.6" stroke-linecap="round"><path d="M8 7q6-6 11 0M20 13q0 6-6 7M6 12q-2 5 2 8M30 25q6-6 11 1M42 31q-2 6-8 5M28 30q-1 4 2 6"/></g>
+            <g fill="#b8701c"><ellipse cx="13" cy="13" rx="4" ry="3"/><ellipse cx="35" cy="31" rx="4" ry="3"/></g>
+            <g fill="#43200f"><circle cx="34" cy="8" r="3"/><circle cx="12" cy="32" r="3.2"/><circle cx="43" cy="14" r="2"/></g>
+          </pattern>
+          <pattern id="fairisle" width="24" height="52" patternUnits="userSpaceOnUse">
+            <rect width="24" height="52" fill="#157347"/><path d="M0 7l6-5 6 5 6-5 6 5v5l-6-5-6 5-6-5-6 5z" fill="#fff8e7"/>
+            <rect y="17" width="24" height="17" fill="#d62f45"/><path d="M12 18.500l3 4.500h5l-4 3 2 5.500-6-3.500-6 3.500 2-5.500-4-3h5z" fill="#ffd34d"/>
+            <g fill="#ffd34d"><rect x="2" y="39" width="5" height="5"/><rect x="14" y="39" width="5" height="5"/><rect x="8" y="45" width="5" height="5"/><rect x="20" y="45" width="4" height="5"/></g>
+          </pattern>
+          <pattern id="scarf" width="17" height="48" patternUnits="userSpaceOnUse"><rect width="17" height="48" fill="#cdb4ff"/><rect y="16" width="17" height="16" fill="#ffd34d"/><path d="M0 3l8.500 6 8.500-6M0 11l8.500 6 8.500-6M0 19l8.500 6 8.500-6M0 27l8.500 6 8.500-6M0 35l8.500 6 8.500-6M0 43l8.500 6 8.500-6" fill="none" stroke="#3a0f2b" stroke-opacity=".35" stroke-width="2"/></pattern>
+        </defs>
+
+        <ellipse cx="200" cy="482" rx="176" ry="15" fill="#fff8e7"/>
+        <g fill="#fff8e7" id="doily"></g>
+        <ellipse cx="200" cy="481" rx="150" ry="9" fill="none" stroke="#e5c9b5" stroke-width="2.500" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <circle id="light" cx="200" cy="330" r="190" fill="url(#glow)"/>
+
+        <g id="genie">
+          <path fill="url(#smoke)" d="M196 392c-34-22 26-34-6-58-26-20-40-34-34-70h92c4 40-14 50-30 68-20 22 24 34-8 60z"/>
+          <g id="arms-back" fill="none" stroke-linecap="round"><path d="M152 226c-34 6-50 34-34 58M248 226c34 6 50 34 34 58" stroke="#0d4f31" stroke-width="42"/><path d="M152 226c-34 6-50 34-34 58M248 226c34 6 50 34 34 58" stroke="url(#fairisle)" stroke-width="36"/></g>
+          <path fill="url(#fairisle)" d="M150 206c28-13 72-13 100 0 22 9 28 24 24 48l-14 44c-34 13-86 13-120 0l-14-44c-4-24 2-39 24-48z"/>
+          <path d="M139 294c36 14 86 14 122 0" fill="none" stroke="#0d4f31" stroke-width="10" stroke-dasharray="4 3"/>
+          <g id="arms-front" fill="none" stroke-linecap="round"><path d="M282 284c-24 10-52 4-76-8" stroke="#0d4f31" stroke-width="36"/><path d="M282 284c-24 10-52 4-76-8" stroke="url(#fairisle)" stroke-width="30"/><path d="M196 270l-13-6" stroke="#8fdcc9" stroke-width="22"/><path d="M118 284c26 10 58 2 88-14" stroke="#0d4f31" stroke-width="36"/><path d="M118 284c26 10 58 2 88-14" stroke="url(#fairisle)" stroke-width="30"/><path d="M215 266l13-7" stroke="#8fdcc9" stroke-width="22"/></g>
+          <g id="arms-busy" fill="none" stroke-linecap="round"><path d="M118 284c14 14 36 14 52 4M282 284c-14 14-36 14-52 4" stroke="#0d4f31" stroke-width="36"/><path d="M118 284c14 14 36 14 52 4M282 284c-14 14-36 14-52 4" stroke="url(#fairisle)" stroke-width="30"/></g>
+          <path d="M172 204c18 12 38 12 56 0l-4-22h-48z" fill="#6fcab7"/>
+          <path d="M165 209c22 15 48 15 70 0" fill="none" stroke="#d62f45" stroke-width="12" stroke-linecap="round"/>
+          <g id="head">
+            <ellipse cx="149" cy="152" rx="11" ry="15" fill="#7fd2bf"/><ellipse cx="251" cy="152" rx="11" ry="15" fill="#7fd2bf"/>
+            <circle cx="149" cy="172" r="7" fill="#ffd34d"/><circle cx="251" cy="172" r="7" fill="#ffd34d"/>
+            <ellipse cx="200" cy="150" rx="51" ry="50" fill="#a9ecd9"/>
+            <ellipse cx="166" cy="172" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/><ellipse cx="234" cy="172" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/>
+            <g id="eyes"><g fill="#fff"><ellipse cx="180" cy="150" rx="12" ry="13"/><ellipse cx="220" cy="150" rx="12" ry="13"/></g><g id="pupils" fill="#3a0f2b"><circle cx="182" cy="153" r="5.500"/><circle cx="218" cy="153" r="5.500"/></g><g id="lids" fill="#6fcab7"><path d="M167 150a13 14 0 0 1 26 0z"/><path d="M207 150a13 14 0 0 1 26 0z"/></g></g>
+            <g fill="none" stroke="#3a0f2b" stroke-width="3.500"><circle cx="180" cy="152" r="17"/><circle cx="220" cy="152" r="17"/><path d="M197 150q3-3 6 0"/></g>
+            <path d="M200 160q-7 11 1 13" fill="none" stroke="#3f9c89" stroke-width="3.500" stroke-linecap="round"/>
+            <path id="smile" d="M184 184q16 9 32-2" fill="none" stroke="#3a0f2b" stroke-width="4" stroke-linecap="round"/>
+            <ellipse id="mouth" cx="200" cy="185" rx="10" ry="8" fill="#7a1631"/>
+          </g>
+        </g>
+
+        <g id="oil-lamp">
+          <path d="M282 412c50-34 88 0 62 30-16 18-46 20-68 12" fill="none" stroke="#7a4606" stroke-width="19" stroke-linecap="round"/><path d="M282 412c50-34 88 0 62 30-16 18-46 20-68 12" fill="none" stroke="#e3a51f" stroke-width="12" stroke-linecap="round"/>
+          <path d="M132 404c-30 0-52-14-94-26-10-3-15 8-7 15 34 26 54 52 100 60z" fill="url(#brass)" stroke="#7a4606" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M168 462h64l16 20h-96z" fill="url(#brass)" stroke="#7a4606" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M104 420c8-26 50-34 96-34s90 8 98 34c-6 30-46 48-98 48s-92-18-98-48z" fill="url(#brass)" stroke="#7a4606" stroke-width="4"/>
+          <path d="M112 421c56 16 120 16 178 0" fill="none" stroke="#7a4606" stroke-width="3" opacity=".6"/>
+          <g stroke="#7a4606" stroke-width="2.500"><circle cx="150" cy="429" r="8" fill="#d62f45"/><circle cx="201" cy="433" r="10" fill="#19a58b"/><circle cx="252" cy="429" r="8" fill="#d62f45"/></g>
+          <path id="shine" d="M128 408c16-10 38-13 58-13" fill="none" stroke="#fffbe0" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="200" cy="387" rx="34" ry="8" fill="url(#brass)" stroke="#7a4606" stroke-width="4"/>
+        </g>
+
+        <g id="knitting">
+          <rect id="swatch" x="166" y="280" width="68" height="14" fill="url(#scarf)" stroke="#3a0f2b" stroke-width="3"/>
+          <g id="needle-a"><path d="M150 262l76 26" stroke="#3a0f2b" stroke-width="9" stroke-linecap="round"/><path d="M150 262l76 26" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/><circle cx="148" cy="261" r="7" fill="#d62f45" stroke="#3a0f2b" stroke-width="3"/><circle cx="172" cy="283" r="15" fill="#8fdcc9"/></g>
+          <g id="needle-b"><path d="M250 262l-76 26" stroke="#3a0f2b" stroke-width="9" stroke-linecap="round"/><path d="M250 262l-76 26" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/><circle cx="252" cy="261" r="7" fill="#d62f45" stroke="#3a0f2b" stroke-width="3"/><circle cx="228" cy="283" r="15" fill="#8fdcc9"/></g>
+        </g>
+
+        <g id="shade">
+          <path d="M194 372h12v16h-12z" id="stem" fill="#c98a1a" stroke="#7a4606" stroke-width="3"/>
+          <path d="M145 236h110l54 118c-62 16-156 16-218 0z" fill="url(#leopard)" stroke="#43200f" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M145 236c30 7 80 7 110 0" fill="none" stroke="#d62f45" stroke-width="10" stroke-linecap="round"/>
+          <path d="M91 354c62 16 156 16 218 0" fill="none" stroke="#d62f45" stroke-width="10" stroke-linecap="round"/>
+          <g id="fringe" stroke="#ffd34d" stroke-width="4.500" stroke-linecap="round"></g>
+        </g>
+        <g id="snore" fill="#fff8e7" stroke="#3a0f2b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-family="Baloo 2" font-weight="800"><text x="300" y="226" font-size="30">z</text><text x="324" y="194" font-size="42">z</text></g>
+      </svg>
+    </button>
+    <p id="hint">Rub the lamp to wake the genie</p>
+
+    <div id="dock" hidden>
+      <p id="phase" class="unseen" role="status" aria-live="polite"></p>
+      <div id="news" hidden><p></p><button type="button">Show me</button></div>
+      <button id="purse" type="button" title="What is this?"><span><b class="left"></b> left in the lamp</span><span id="mine"></span></button>
+      <div id="regret" hidden>
+        <p><b>Last wish</b> <span id="last"></span><small id="loss" hidden>Taking it back also loses what you saved since.</small></p>
+        <button id="back" type="button">I take it back</button>
+      </div>
+      <div id="panel">
+        <form id="wish">
+          <label for="words">What do you wish for?</label>
+          <textarea id="words" rows="2" maxlength="400" placeholder="A countdown to my exam"></textarea>
+          <div class="row">
+            <button id="mic" type="button" hidden>Speak</button>
+            <button id="grant" type="submit">Make a wish</button>
+          </div>
+        </form>
+        <div id="cooking" inert>
+          <p id="wished"></p>
+          <div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="row">
+            <p aria-hidden="true"><b id="step"></b><span id="clock"></span></p>
+            <button id="cancel" type="button">Never mind</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wall" aria-labelledby="heading">
+    <h2 id="heading">Granted wishes</h2>
+    <ul id="reminders"></ul>
+    <div id="frames"></div>
+    <p id="empty" hidden>Nothing here yet. Wake the genie and wish for something small and useful.</p>
+  </section>
+</main>
+
+<dialog id="welcome" aria-labelledby="broke">
+  <h2 id="broke">My owner is broke</h2>
+  <p>There is <b class="left">not much</b> in this lamp. That is not a figure of speech. It is the entire budget, and everyone who visits shares it.</p>
+  <h3>What you get</h3>
+  <ul>
+    <li><b>A genie of your own.</b> No sign-up, and nobody else sees your wishes.</li>
+    <li><b><span class="share">20¢</span> of wishes every <span class="hours">3</span> hours.</b> That is about <span class="count">12</span> small tools. We are not animals.</li>
+    <li><b>Free regret.</b> Say “I take it back” and my whole computer is rewound, so I really do forget.</li>
+  </ul>
+  <button id="agree" type="button">I will wish responsibly</button>
+</dialog>
+
+<div id="rehearsal" aria-hidden="true" inert></div>
+<canvas id="fog" aria-hidden="true"></canvas>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
