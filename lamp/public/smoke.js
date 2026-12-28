@@ -26,7 +26,8 @@ const add = (x, y, size, speed, life) => {
 };
 
 function frame(now) {
-  const dt = Math.min(.05, (now - before) / 1000);
+  // On a slow screen the smoke must still clear on time, so only long pauses are cut short.
+  const dt = Math.min(.4, (now - before) / 1000);
   before = now;
   const w = innerWidth;
   const h = innerHeight;
